@@ -1,5 +1,5 @@
-// Test de l'écran racine App.tsx : vérifie qu'il affiche bien « Spin Up » et qu'il
-// ne contient aucune couleur écrite à la main (règle 5 de CLAUDE.md).
+// Test de l'écran racine App.tsx : vérifie qu'il affiche bien « Spin Up » avec les couleurs du thème.
+// (la règle 5, aucune couleur écrite à la main, est contrôlée dans src/theme/__tests__/theme.test.ts).
 // Pourquoi pas un rendu complet ? Aucun moteur de rendu de test (react-test-renderer,
 // @testing-library) n'est installé, et on n'ajoute pas de dépendance pour ce seul test.
 // App n'utilise aucun hook : on peut donc l'appeler comme une simple fonction et
@@ -8,6 +8,7 @@
 import { isValidElement, type ReactElement, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import App from '../../App';
+import { colors } from '../theme';
 
 /**
  * Parcourt récursivement les enfants d'un élément React et renvoie tous les éléments trouvés.
@@ -54,17 +55,19 @@ describe('écran racine App', () => {
     expect((arbre as ReactElement).type).toBe(View);
   });
 
-  // Garde-fou de la charte : aucune couleur ne doit être écrite à la main dans l'écran.
-  // La couleur vient de src/theme/ (tâche 5), pas d'ici. On contrôle tous les
-  // éléments de l'arbre (vue et textes), pas seulement la racine.
-  it('ne fixe aucune couleur écrite à la main', () => {
-    for (const element of collecterElements(App())) {
-      const style = (StyleSheet.flatten(
-        (element.props as { style?: Parameters<typeof StyleSheet.flatten>[0] }).style,
+  // Charte (tâche 5) : le fond et le titre utilisent les couleurs du thème.
+  // L'absence de code couleur écrit à la main est vérifiée dans src/theme/__tests__/theme.test.ts.
+  it('applique le fond de nuit et le texte principal du thème', () => {
+    const elements = collecterElements(App());
+    const styleDe = (el: ReactElement) =>
+      (StyleSheet.flatten(
+        (el.props as { style?: Parameters<typeof StyleSheet.flatten>[0] }).style,
       ) ?? {}) as Record<string, unknown>;
 
-      expect(style.backgroundColor).toBeUndefined();
-      expect(style.color).toBeUndefined();
-    }
+    const racine = elements.find((el) => el.type === View);
+    const titre = elements.find((el) => el.type === Text && texteDe(el) === 'Spin Up');
+
+    expect(styleDe(racine!).backgroundColor).toBe(colors.fond.nuit);
+    expect(styleDe(titre!).color).toBe(colors.texte.principal);
   });
 });

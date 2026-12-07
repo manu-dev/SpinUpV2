@@ -3,6 +3,15 @@
 Chaque tâche terminée ajoute une entrée ici, la plus récente en haut.
 Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage simple.
 
+## 2026-12-08 (tâche 5)
+### Ajouté
+- La charte visuelle est inscrite dans le code, dans `src/theme/` : la palette de couleurs (`colors.ts`), les espacements et arrondis (`spacing.ts`) et les tailles de texte (`typography.ts`). Les couleurs viennent de l'écran de gauche de la maquette, ouverte une seule fois avec l'accord de Manu : fond bleu nuit, lumière holographique cyan, textes presque blancs, une touche chaude (la lanterne) pour les moments rares.
+- Un petit outil de calcul du contraste (`contraste.ts`) et des tests qui prouvent que chaque texte reste lisible sur son fond (au moins 4,5 pour 1), et qu'aucune couleur n'est écrite à la main en dehors de `src/theme/`.
+### Modifié
+- L'écran provisoire affiche maintenant « Spin Up » en grand, en texte clair sur le fond de nuit, avec la barre d'état en clair.
+- Après contrôle de la charte : texte atténué un peu éclairci (plus de marge de lisibilité) et arrondis réduits pour garder l’aspect anguleux des panneaux holographiques.
+- Ajout des types Node.js (`@types/node`, outil de développement seulement) pour le test qui parcourt les fichiers du projet.
+
 ## 2026-12-07 (tâche 4)
 ### Ajouté
 - Le dossier `src/` est rangé en trois sous-dossiers, chacun avec un fichier `index.ts` commenté qui explique son rôle : `src/theme/` (la charte visuelle), `src/components/` (les composants réutilisables) et `src/db/` (la base de données). Ils sont vides pour l'instant, ils se rempliront dans les tâches suivantes.
