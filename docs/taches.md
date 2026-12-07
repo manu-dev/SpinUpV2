@@ -16,11 +16,13 @@ Le cahier des charges ne tranche pas ces points. Merci de répondre avant la tâ
    a) tu donnes toi-même les codes couleur ;
    b) tu autorises l'agent développeur (et le gardien-charte) à ouvrir la maquette une seule fois pour en tirer la palette ;
    c) l'agent propose une palette, tu la valides sur ton téléphone.
+   **Réponse de Manu (2026-12-07) : b.** Pour la tâche 5 seulement, l'agent développeur et le gardien-charte ont le droit d'ouvrir une seule fois `assets/references/maquette-styles.png` (écran de gauche) pour en tirer la palette. Manu valide ensuite le résultat sur son téléphone.
 2. **Polices** (bloque la tâche 6). Police du système (Roboto, rien à installer, très lisible) ou une police au style futuriste pour les titres (par exemple de la famille Orbitron ou Rajdhani, gratuites) avec une police très lisible pour les textes ?
+   **Réponse de Manu (2026-12-07) : b, à titre provisoire.** Rajdhani pour les titres, Inter pour les textes. Le choix définitif viendra plus tard : les polices doivent donc pouvoir se changer en un seul endroit (`src/theme/`).
 3. **Écran d'accueil de l'étape 1** (bloque la tâche 10) :
-   a) Gwen en pied ou en buste ?
-   b) de quel côté de l'écran (ce qui décide si on la retourne en miroir) ?
-   c) en attendant le refuge animé de l'étape 4, un simple fond de nuit en dégradé bleu-vert te va-t-il ?
+   a) Gwen en pied ou en buste ? **Réponse de Manu (2026-12-07) : en pied.**
+   b) de quel côté de l'écran (ce qui décide si on la retourne en miroir) ? **Réponse de Manu (2026-12-07) : à droite, provisoirement**, tournée vers le texte (miroir en code si besoin). Le côté doit rester facile à changer (un seul réglage).
+   c) en attendant le refuge animé de l'étape 4, un simple fond de nuit en dégradé bleu-vert te va-t-il ? **Réponse de Manu (2026-12-07) : un bleu nuit** (couleur tirée de la palette de `src/theme/`).
    d) Gwen dit-elle déjà une phrase d'accueil à l'étape 1 ? Si oui, tu l'écris, ou l'agent en propose deux ou trois et tu choisis.
 4. **Deuxième écran** (concerne la tâche 7). Le cahier ne nomme pas encore les écrans. Proposition : un seul écran « À propos » (version de l'appli, état de la base de données) pour prouver que la navigation marche, sans créer d'onglets vides (Séance, Personnage…) qui seront faits à l'étape 2. D'accord ?
 5. **Identifiant Android** (bloque la tâche 12). C'est le nom technique unique de l'appli, par exemple `com.manu.spinup`. **Il est définitif** : le changer plus tard crée une autre appli et fait perdre les données enregistrées sur le téléphone. Lequel veux-tu ?
@@ -115,6 +117,8 @@ Choix techniques retenus pour l'étape (déjà validés avec Manu) : APK compil�
 **Critères de fin** :
 - dans Expo Go, l'appli affiche « Spin Up » au lieu de l'écran de démonstration ;
 - `npm test` et `npm run typecheck` passent.
+
+**Statut** : ✅ validée par Manu le 2026-12-07 (« Spin Up » s'affiche dans Expo Go). `npm test` : 6 tests verts ; `npm run typecheck` : sans erreur ; `expo-doctor` : 20/20. Créés : `src/theme/index.ts`, `src/components/index.ts`, `src/db/index.ts` (commentés, vides). `App.tsx` affiche « Spin Up » en texte brut, sans couleur écrite à la main. `index.ts` à la racine reste le point d'entrée.
 
 **Agents** : relecteur. **Interface / Gwen** : non (écran provisoire, sans charte).
 

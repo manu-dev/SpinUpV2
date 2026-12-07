@@ -3,6 +3,14 @@
 Chaque tâche terminée ajoute une entrée ici, la plus récente en haut.
 Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage simple.
 
+## 2026-12-07 (tâche 4)
+### Ajouté
+- Le dossier `src/` est rangé en trois sous-dossiers, chacun avec un fichier `index.ts` commenté qui explique son rôle : `src/theme/` (la charte visuelle), `src/components/` (les composants réutilisables) et `src/db/` (la base de données). Ils sont vides pour l'instant, ils se rempliront dans les tâches suivantes.
+- Un test (`src/__tests__/app.test.tsx`) vérifie que l'écran d'accueil affiche « Spin Up » et ne fixe aucune couleur à la main. Il n'ajoute aucune dépendance : il inspecte l'écran sans le dessiner.
+### Modifié
+- `App.tsx` : l'écran de démonstration du modèle Expo est remplacé par un écran minimal qui affiche « Spin Up » en texte brut, centré, sans aucune couleur écrite à la main (la charte viendra à la tâche 5).
+- `index.ts` reste le point d'entrée de l'appli, sans changement.
+
 ## 2026-12-07 (tâche 3)
 ### Ajouté
 - Les outils de vérification : `npm test` lance les tests (Jest avec `jest-expo`) et `npm run typecheck` contrôle le code TypeScript sans rien produire.
