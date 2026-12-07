@@ -2,8 +2,9 @@
 // (app/a-propos.tsx) et habillage de la navigation (src/theme/navigation.ts).
 // Pourquoi pas un rendu complet ? Aucun moteur de rendu de test (react-test-renderer,
 // @testing-library) n'est installé, et on n'en ajoute pas pour ces quelques tests.
-// Les deux écrans n'utilisent aucun hook : on les appelle donc comme de simples fonctions
-// et on inspecte l'arbre d'éléments React renvoyé. Le clic réel (Accueil → À propos →
+// On appelle donc les écrans comme de simples fonctions et on inspecte l'arbre d'éléments
+// React renvoyé. Pour À propos, c'est la partie affichage (FicheAPropos, sans hook) qui est
+// testée ; la lecture de la base elle-même est testée dans src/db/__tests__/meta.test.ts. Le clic réel (Accueil → À propos →
 // retour) se vérifie sur le téléphone de Manu.
 // La règle 5 (aucune couleur ni police écrite à la main dans app/ et src/) est contrôlée
 // dans src/theme/__tests__/theme.test.ts.
@@ -11,7 +12,7 @@
 import { Link } from 'expo-router';
 import { isValidElement, type ReactElement, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import EcranAPropos, { lireInfosAppli } from '../../app/a-propos';
+import { FicheAPropos, lignesBase, lireInfosAppli, type LectureBase } from '../../app/a-propos';
 import EcranAccueil from '../../app/index';
 import { BoutonHolo } from '../components';
 import { colors, fontFamily, optionsEcrans, themeNavigation } from '../theme';
@@ -92,13 +93,26 @@ describe('écran Accueil', () => {
   });
 });
 
+/**
+ * Renvoie les textes affichés par la fiche À propos pour un état de lecture donné.
+ * Reçoit : l'état de lecture de la base. Renvoie : les textes des éléments Text, dans l'ordre.
+ */
+function textesFiche(lecture: LectureBase): string[] {
+  return collecterElements(FicheAPropos({ lecture }))
+    .filter((el) => el.type === Text)
+    .map(texteDe);
+}
+
 describe('écran À propos', () => {
-  // Critère de la tâche : la version de l'appli est affichée, telle que déclarée dans app.json.
-  it('affiche le nom et la version lus dans la configuration de l\'appli', () => {
+  const lue: LectureBase = {
+    statut: 'ok',
+    etat: { version: 1, premiereOuverture: new Date(2026, 11, 8, 14, 5).toISOString() },
+  };
+
+  // Critère de la tâche 7 : la version de l'appli est affichée, telle que déclarée dans app.json.
+  it("affiche le nom et la version lus dans la configuration de l'appli", () => {
     const { nom, version } = lireInfosAppli();
-    const textes = collecterElements(EcranAPropos())
-      .filter((el) => el.type === Text)
-      .map(texteDe);
+    const textes = textesFiche(lue);
 
     expect(textes).toContain(nom);
     expect(textes).toContain(`Version ${version}`);
@@ -113,9 +127,40 @@ describe('écran À propos', () => {
     expect(lireInfosAppli()).toEqual({ nom: appJson.expo.name, version: appJson.expo.version });
   });
 
+  // Critère de la tâche 9 : « Base de données : version 1 » et la date de première ouverture.
+  it('affiche la version de la base et la date de première ouverture', () => {
+    const textes = textesFiche(lue);
+
+    expect(textes).toContain('Base de données : version 1');
+    expect(textes).toContain('Première ouverture : 8 décembre 2026 à 14 h 05');
+  });
+
+  // Pendant la lecture, l'écran s'affiche déjà, avec un texte d'attente.
+  it("affiche un texte d'attente pendant la lecture", () => {
+    expect(lignesBase({ statut: 'lecture' })).toEqual([
+      'Base de données : lecture…',
+      'Première ouverture : lecture…',
+    ]);
+  });
+
+  // Cas d'erreur : la base est illisible, l'écran le dit sans planter.
+  it('signale une base illisible sans planter', () => {
+    expect(textesFiche({ statut: 'erreur' })).toEqual(
+      expect.arrayContaining(['Base de données : illisible', 'Première ouverture : inconnue']),
+    );
+  });
+
+  // Cas limite : date absente ou invalide → « inconnue », jamais « Invalid Date ».
+  it('affiche « inconnue » si la date manque ou est invalide', () => {
+    for (const premiereOuverture of [null, 'pas une date']) {
+      const [, ligneDate] = lignesBase({ statut: 'ok', etat: { version: 1, premiereOuverture } });
+      expect(ligneDate).toBe('Première ouverture : inconnue');
+    }
+  });
+
   // Charte : fond de nuit, comme tous les écrans.
   it('est sur le fond de nuit', () => {
-    const racine = EcranAPropos();
+    const racine = FicheAPropos({ lecture: lue });
 
     expect(styleDe(racine).backgroundColor).toBe(colors.fond.nuit);
   });

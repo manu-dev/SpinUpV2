@@ -3,6 +3,15 @@
 Chaque tâche terminée ajoute une entrée ici, la plus récente en haut.
 Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage simple.
 
+## 2026-12-08 (tâche 9)
+### Ajouté
+- L'écran **À propos** affiche maintenant l'état de la base : « Base de données : version 1 » et la **date de première ouverture** de l'appli (par exemple « Première ouverture : 8 décembre 2026 à 14 h 05 », à l'heure du téléphone). Si cette date ne change pas après avoir fermé complètement l'appli puis l'avoir rouverte, c'est la preuve que la base garde bien ses données.
+- `src/db/meta.ts` : la lecture de ces informations (`lireEtatBase`) et la mise en forme de la date en français (`formaterDateFr`, écrite à la main pour donner le même résultat sur tous les téléphones).
+- Si la base ne peut pas être lue, l'écran affiche « illisible » au lieu de planter ; pendant la lecture, il affiche « lecture… ».
+- 12 nouveaux tests (51 au total), dont un qui vérifie que la date de première ouverture ne bouge pas quand l'appli redémarre.
+### Modifié
+- L'écran À propos est coupé en deux : une partie qui lit la base et une partie qui affiche, pour pouvoir tester l'affichage sans téléphone.
+
 ## 2026-12-08 (tâche 8)
 ### Ajouté
 - La **base de données locale** de l'appli (fichier `spinup.db` sur le téléphone, avec expo-sqlite). Elle s'ouvre au démarrage, avant l'affichage des écrans ; l'écran de lancement reste affiché tant que les polices et la base ne sont pas prêtes.

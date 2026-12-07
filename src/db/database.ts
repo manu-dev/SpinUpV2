@@ -26,6 +26,9 @@ export interface BaseMigrable {
   withTransactionAsync(tache: () => Promise<void>): Promise<void>;
 }
 
+/** Une base dont on ne fait que lire (écran À propos, tâche 9) : la lecture seule suffit. */
+export type BaseLisible = Pick<BaseMigrable, 'getFirstAsync'>;
+
 /** Ce que le moteur a fait, pour les tests et pour un éventuel affichage. */
 export interface BilanMigrations {
   /** Version de la base avant le passage du moteur. */
@@ -56,10 +59,10 @@ export function verifierMigrations(liste: readonly Migration[]): void {
 
 /**
  * Lit le numéro de version actuel de la base.
- * Reçoit : la base.
+ * Reçoit : la base (la lecture seule suffit).
  * Renvoie : la valeur de PRAGMA user_version (0 pour une base neuve).
  */
-export async function lireVersion(base: BaseMigrable): Promise<number> {
+export async function lireVersion(base: BaseLisible): Promise<number> {
   const ligne = await base.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
   return ligne?.user_version ?? 0;
 }

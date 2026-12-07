@@ -4,6 +4,8 @@
 // On le centralise ici pour que les écrans ne contiennent jamais de requête SQL.
 
 export { appliquerMigrations, initialiserBase, lireVersion, NOM_BASE } from './database';
-export type { BaseMigrable, BilanMigrations } from './database';
+export type { BaseLisible, BaseMigrable, BilanMigrations } from './database';
+export { formaterDateFr, lireEtatBase } from './meta';
+export type { EtatBase } from './meta';
 export { migrations } from './migrations';
 export type { Migration } from './migrations';
