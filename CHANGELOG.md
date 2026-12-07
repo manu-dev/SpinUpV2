@@ -3,6 +3,16 @@
 Chaque tâche terminée ajoute une entrée ici, la plus récente en haut.
 Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage simple.
 
+## 2026-12-08 (tâche 6)
+### Ajouté
+- Les polices de l'appli, choix provisoire de Manu : **Rajdhani** pour les titres (style futuriste, anguleux) et **Inter** pour les textes (très lisible). Seules quatre graisses sont embarquées (Rajdhani demi-gras et gras, Inter normal et demi-gras) pour garder l'appli légère.
+- Les polices sont déclarées à un seul endroit, `src/theme/typography.ts` (`fontFamily` par usage : titre, sous-titre, texte, texte fort). Pour en changer plus tard, il suffit de modifier ce fichier.
+- Des tests vérifient que chaque usage pointe vers une police réellement chargée, et qu'aucun nom de police n'est écrit à la main en dehors du thème.
+### Modifié
+- Au démarrage, l'écran de lancement reste affiché le temps de charger les polices : le titre « Spin Up » apparaît directement dans la bonne police, sans clignotement. Si le chargement échouait, l'appli s'ouvrirait quand même avec la police du système.
+- Le titre « Spin Up » s'affiche en Rajdhani gras.
+- Ajout des modules Expo `expo-font`, `expo-splash-screen` et `expo-asset` (versions compatibles avec Expo SDK 58).
+
 ## 2026-12-08 (tâche 5)
 ### Ajouté
 - La charte visuelle est inscrite dans le code, dans `src/theme/` : la palette de couleurs (`colors.ts`), les espacements et arrondis (`spacing.ts`) et les tailles de texte (`typography.ts`). Les couleurs viennent de l'écran de gauche de la maquette, ouverte une seule fois avec l'accord de Manu : fond bleu nuit, lumière holographique cyan, textes presque blancs, une touche chaude (la lanterne) pour les moments rares.

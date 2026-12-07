@@ -3,7 +3,16 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import { colors, fontSize, lineHeight, radius, rapportContraste, spacing } from '..';
+import {
+  colors,
+  fichiersPolices,
+  fontFamily,
+  fontSize,
+  lineHeight,
+  radius,
+  rapportContraste,
+  spacing,
+} from '..';
 
 describe('calcul du contraste', () => {
   // Valeurs de référence connues : noir sur blanc = 21:1, une couleur sur elle-même = 1:1.
@@ -96,5 +105,33 @@ describe('règle 5 : aucune couleur écrite à la main hors de src/theme/', () =
     const motif = /#[0-9a-fA-F]{3,8}\b|rgba?\(/;
     const fautifs = fichiers.filter((f) => motif.test(fs.readFileSync(f, 'utf8')));
     expect(fautifs).toEqual([]);
+  });
+
+  // Tâche 6 : les polices se changent à un seul endroit, donc aucun nom de police
+  // (« Rajdhani_… », « Inter_… », « fontFamily: '… ») écrit en dur hors du thème.
+  it('aucun nom de police écrit en dur dans App.tsx ni dans src/ hors du thème', () => {
+    const fichiers = [path.join(racine, 'App.tsx'), ...fichiersSource(path.join(racine, 'src'))];
+    const motif = /(Rajdhani|Inter)_\d|fontFamily:\s*['"]/;
+    const fautifs = fichiers.filter((f) => motif.test(fs.readFileSync(f, 'utf8')));
+    expect(fautifs).toEqual([]);
+  });
+});
+
+describe('polices', () => {
+  // Chaque usage (titre, texte…) doit désigner une police réellement chargée au démarrage,
+  // sinon Android afficherait silencieusement la police du système.
+  it('chaque famille de police correspond à un fichier chargé', () => {
+    for (const nom of Object.values(fontFamily)) {
+      expect(fichiersPolices).toHaveProperty(nom);
+      expect(fichiersPolices[nom]).toBeTruthy();
+    }
+  });
+
+  // Choix provisoire de Manu (Q2) : Rajdhani pour les titres, Inter pour les textes.
+  it('Rajdhani pour les titres, Inter pour les textes', () => {
+    expect(fontFamily.titre).toMatch(/^Rajdhani_/);
+    expect(fontFamily.sousTitre).toMatch(/^Rajdhani_/);
+    expect(fontFamily.texte).toMatch(/^Inter_/);
+    expect(fontFamily.texteFort).toMatch(/^Inter_/);
   });
 });

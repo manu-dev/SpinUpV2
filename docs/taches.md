@@ -162,6 +162,8 @@ Choix techniques retenus pour l'étape (déjà validés avec Manu) : APK compil�
 
 **Agents** : relecteur, gardien-charte. **Interface / Gwen** : oui.
 
+**Statut** : ✅ validée par Manu le 2026-12-08 (titre en Rajdhani sur son téléphone). Rajdhani (600, 700) et Inter (400, 600) déclarées dans `src/theme/typography.ts` ; écran de lancement maintenu pendant le chargement. `expo-asset` ajouté (requis par `expo-font`). `npm test` : 25 tests verts ; `npm run typecheck` : sans erreur ; `expo-doctor` : 20/20. Relecteur : accepté. Gardien-charte : conforme (Rajdhani jamais sous 20 pt ; prévoir plus tard une taille ≥ 48 pour les chiffres vus pendant l'effort).
+
 ---
 
 ### Tâche 7 — Navigation de base
