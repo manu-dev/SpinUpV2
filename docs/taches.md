@@ -142,7 +142,7 @@ Choix techniques retenus pour l'étape (déjà validés avec Manu) : APK compil�
 
 **Agents** : testeur, relecteur, gardien-charte. **Interface / Gwen** : oui (charte visuelle).
 
-**Statut** : 🟡 réalisée le 2026-12-08, en attente de validation de Manu sur son téléphone. Fond nuit `#071226`, cyan holographique `#3EF0E0`, texte principal `#F2F7FA` (contraste ≈ 17,3:1). `npm test` : 21 tests verts ; `npm run typecheck` : sans erreur ; `expo-doctor` : 20/20.
+**Statut** : ✅ validée par Manu le 2026-12-08 (fond de nuit et texte du thème sur son téléphone). Fond nuit `#071226`, cyan holographique `#3EF0E0`, texte principal `#F2F7FA` (contraste ≈ 17,3:1). `npm test` : 21 tests verts ; `npm run typecheck` : sans erreur ; `expo-doctor` : 20/20.
 
 ---
 
