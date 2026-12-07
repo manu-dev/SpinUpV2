@@ -100,8 +100,8 @@ describe('règle 5 : aucune couleur écrite à la main hors de src/theme/', () =
     });
   }
 
-  it('aucun code couleur (#..., rgb(), rgba()) dans App.tsx ni dans src/ hors du thème', () => {
-    const fichiers = [path.join(racine, 'App.tsx'), ...fichiersSource(path.join(racine, 'src'))];
+  it('aucun code couleur (#..., rgb(), rgba()) dans app/ ni dans src/ hors du thème', () => {
+    const fichiers = [...fichiersSource(path.join(racine, 'app')), ...fichiersSource(path.join(racine, 'src'))];
     const motif = /#[0-9a-fA-F]{3,8}\b|rgba?\(/;
     const fautifs = fichiers.filter((f) => motif.test(fs.readFileSync(f, 'utf8')));
     expect(fautifs).toEqual([]);
@@ -109,8 +109,8 @@ describe('règle 5 : aucune couleur écrite à la main hors de src/theme/', () =
 
   // Tâche 6 : les polices se changent à un seul endroit, donc aucun nom de police
   // (« Rajdhani_… », « Inter_… », « fontFamily: '… ») écrit en dur hors du thème.
-  it('aucun nom de police écrit en dur dans App.tsx ni dans src/ hors du thème', () => {
-    const fichiers = [path.join(racine, 'App.tsx'), ...fichiersSource(path.join(racine, 'src'))];
+  it('aucun nom de police écrit en dur dans app/ ni dans src/ hors du thème', () => {
+    const fichiers = [...fichiersSource(path.join(racine, 'app')), ...fichiersSource(path.join(racine, 'src'))];
     const motif = /(Rajdhani|Inter)_\d|fontFamily:\s*['"]/;
     const fautifs = fichiers.filter((f) => motif.test(fs.readFileSync(f, 'utf8')));
     expect(fautifs).toEqual([]);

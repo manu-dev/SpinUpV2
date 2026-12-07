@@ -3,6 +3,20 @@
 Chaque tâche terminée ajoute une entrée ici, la plus récente en haut.
 Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage simple.
 
+## 2026-12-08 (tâche 7)
+### Ajouté
+- La navigation entre écrans, avec **expo-router** (la solution officielle d'Expo, qui marche dans Expo Go). Chaque fichier du dossier `app/` est un écran.
+- L'écran **Accueil** (`app/index.tsx`) : le titre « Spin Up » et un bouton « À propos ». Provisoire : Gwen arrivera à la tâche 11.
+- L'écran **À propos** (`app/a-propos.tsx`) : le nom et la version de l'appli, lus directement dans `app.json` pour ne jamais avoir deux numéros de version différents. On revient à l'Accueil par la flèche de l'en-tête ou le bouton retour d'Android.
+- Un bouton holographique réutilisable (`src/components/BoutonHolo.tsx`) : contour cyan lumineux, s'éclaire quand on appuie.
+- L'habillage de la navigation aux couleurs de la charte (`src/theme/navigation.ts`) : en-tête et fond bleu nuit, flèche de retour cyan, titre en Rajdhani. Plus de bandeau blanc.
+- Des tests pour les deux écrans et pour l'habillage de la navigation (30 tests au total).
+### Modifié
+- Le chargement des polices et l'écran de lancement sont passés de `App.tsx` à `app/_layout.tsx` (la mise en page qui entoure tous les écrans). `App.tsx` et `index.ts` sont supprimés : le point d'entrée est maintenant celui d'expo-router.
+- `app.json` : ajout du schéma d'adresse `spinup` (demandé par expo-router pour ouvrir l'appli sur un écran précis).
+- Le test « aucune couleur écrite à la main » surveille maintenant aussi le dossier `app/`.
+- Ajout des modules `expo-router`, `expo-linking`, `expo-constants`, `react-native-screens` et `react-native-safe-area-context` (versions compatibles avec Expo SDK 58).
+
 ## 2026-12-08 (tâche 6)
 ### Ajouté
 - Les polices de l'appli, choix provisoire de Manu : **Rajdhani** pour les titres (style futuriste, anguleux) et **Inter** pour les textes (très lisible). Seules quatre graisses sont embarquées (Rajdhani demi-gras et gras, Inter normal et demi-gras) pour garder l'appli légère.

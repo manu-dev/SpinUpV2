@@ -14,7 +14,7 @@ import { Rajdhani_600SemiBold } from '@expo-google-fonts/rajdhani/600SemiBold';
 import { Rajdhani_700Bold } from '@expo-google-fonts/rajdhani/700Bold';
 
 /**
- * Fichiers de police à charger au démarrage (voir App.tsx), indexés par le nom
+ * Fichiers de police à charger au démarrage (voir app/_layout.tsx), indexés par le nom
  * sous lequel chaque police sera connue de l'appli. Seules les graisses réellement
  * utilisées par `fontFamily` sont listées, pour garder un démarrage rapide.
  */
