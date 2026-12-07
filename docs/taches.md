@@ -206,7 +206,7 @@ Choix techniques retenus pour l'étape (déjà validés avec Manu) : APK compil�
 
 **Agents** : testeur, relecteur. **Interface / Gwen** : non.
 
-**Statut** : 🟡 réalisée le 2026-12-08, en attente de validation par Manu dans Expo Go. expo-sqlite 58.0.18 ; base `spinup.db` ouverte par `SQLiteProvider` dans `app/_layout.tsx` (écran de lancement gardé jusqu'à ce que polices et base soient prêtes) ; moteur `appliquerMigrations` testé sur une vraie base SQLite en mémoire (`node:sqlite`). `npm test` : 40 tests verts ; `npm run typecheck` : sans erreur ; `expo-doctor` : 20/20 ; bundle Android compilé. Note : `npx expo install` échoue sur un conflit de pairs déjà présent (react-dom 19.3.1, web facultatif) ; installer avec `npm install <paquet>@<version proposée> --force` (et non `--legacy-peer-deps`, qui retire des paquets du verrou).
+**Statut** : ✅ validée par Manu le 2026-12-08 (l'appli s'ouvre sans erreur dans Expo Go). expo-sqlite 58.0.18 ; base `spinup.db` ouverte par `SQLiteProvider` dans `app/_layout.tsx` (écran de lancement gardé jusqu'à ce que polices et base soient prêtes) ; moteur `appliquerMigrations` testé sur une vraie base SQLite en mémoire (`node:sqlite`). `npm test` : 40 tests verts ; `npm run typecheck` : sans erreur ; `expo-doctor` : 20/20 ; bundle Android compilé. Note : `npx expo install` échoue sur un conflit de pairs déjà présent (react-dom 19.3.1, web facultatif) ; installer avec `npm install <paquet>@<version proposée> --force` (et non `--legacy-peer-deps`, qui retire des paquets du verrou).
 
 ---
 
