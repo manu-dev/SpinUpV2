@@ -79,7 +79,7 @@ Choix techniques retenus pour l'étape (déjà validés avec Manu) : APK compil�
 - `git log` montre un premier commit ; `git status` ne liste pas `node_modules/` ;
 - les fichiers du kit et les sprites de Gwen sont toujours là.
 
-**Statut** : 🔎 à vérifier (2026-12-07). Expo SDK 58 (`expo ~58.1.1`, React Native 0.88.1, React 19.3.0, TypeScript ~6.0.3). `expo-doctor` : 20/20 contrôles réussis ; `tsc --noEmit` sans erreur. En attente du test de Manu (`npx expo start` + Expo Go).
+**Statut** : ✅ validée par Manu le 2026-12-07. Expo SDK 58 (`expo ~58.1.1`, React Native 0.88.1, React 19.3.0, TypeScript ~6.0.3). `expo-doctor` : 20/20 ; `tsc --noEmit` sans erreur. L’écran par défaut s’affiche dans Expo Go. Note : PowerShell bloque `npx.ps1` sur le PC de Manu, utiliser `npx.cmd` (ou `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`).
 
 **Agents** : relecteur. **Interface / Gwen** : non.
 
