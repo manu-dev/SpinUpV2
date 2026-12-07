@@ -267,7 +267,7 @@ Choix techniques retenus pour l'étape (déjà validés avec Manu) : APK compil�
 
 **Agents** : testeur (rendu sans erreur), relecteur, gardien-charte. **Interface / Gwen** : oui.
 
-**Statut** : ⏳ réalisée le 2026-12-08, en attente de validation sur le téléphone de Manu. `FondNuit` (bleu nuit uni `colors.fond.nuit`), Accueil en deux colonnes dans `SafeAreaView` : titre « Spin Up » et bouton À propos d'un côté, Gwen neutre en pied de l'autre. Largeur de Gwen sortie dans `src/theme/miseEnPage.ts` (`LARGEUR_GWEN_ACCUEIL = '45%'`, contre 35 % à la tâche 10) ; la colonne de texte suit `COTE_GWEN_PAR_DEFAUT` (`sensRangeeAvecGwen`). Relecteur : accepté ; gardien-charte : conforme. À vérifier sur le téléphone : proportions de Gwen à 45 %, rien sous l'encoche ni la barre de navigation, aller-retour vers À propos.
+**Statut** : ⏳ réalisée le 2026-12-08, en attente de validation sur le téléphone de Manu. `FondNuit` (bleu nuit uni `colors.fond.nuit`), Accueil en deux colonnes dans `SafeAreaView` : titre « Spin Up » et bouton À propos d'un côté, Gwen neutre en pied de l'autre. Largeur de Gwen sortie dans `src/theme/miseEnPage.ts` (`LARGEUR_GWEN_ACCUEIL = '55%'`, contre 35 % à la tâche 10 ; 45 % essayé puis jugé trop petit par Manu) ; la colonne de texte suit `COTE_GWEN_PAR_DEFAUT` (`sensRangeeAvecGwen`). Relecteur : accepté ; gardien-charte : conforme. À vérifier sur le téléphone : proportions de Gwen à 55 %, rien sous l'encoche ni la barre de navigation, aller-retour vers À propos.
 
 ---
 

@@ -5,8 +5,9 @@
 
 /**
  * Largeur de Gwen en pied sur l'Accueil, en part de la largeur de l'écran. Sa hauteur suit
- * ses proportions (400 x 1024). 45 % la rend bien visible tout en laissant à gauche la place
- * du titre et du bouton ; en pied elle occupe alors environ 1,15 fois la largeur de l'écran
- * en hauteur, ce qui tient sur un téléphone en portrait.
+ * ses proportions (400 x 1024). 55 % (demandé par Manu après essai de 45 %, jugé trop petit)
+ * la met en avant tout en laissant à l'autre colonne la place du titre et du bouton ; en pied
+ * elle occupe alors environ 1,4 fois la largeur de l'écran en hauteur, ce qui tient encore
+ * sur un téléphone en portrait. Au-delà, le titre risque de passer sur deux lignes.
  */
-export const LARGEUR_GWEN_ACCUEIL = '45%' as const;
+export const LARGEUR_GWEN_ACCUEIL = '55%' as const;

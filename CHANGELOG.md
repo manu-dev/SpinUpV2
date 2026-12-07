@@ -6,7 +6,7 @@ Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage sim
 ## 2026-12-08 (tâche 11)
 ### Ajouté
 - Le composant **FondNuit** (`src/components/FondNuit.tsx`) : fond bleu nuit uni, tiré de la palette du thème (pas de dégradé, donc aucune nouvelle dépendance), partagé par les écrans.
-- Un réglage de mise en page dans `src/theme/miseEnPage.ts` : la largeur de Gwen sur l'Accueil (45 % de l'écran), au lieu de l'écrire dans l'écran.
+- Un réglage de mise en page dans `src/theme/miseEnPage.ts` : la largeur de Gwen sur l'Accueil (55 % de l'écran, agrandie après un premier essai à 45 % sur le téléphone), au lieu de l'écrire dans l'écran.
 ### Modifié
 - L'écran **Accueil** a sa composition définitive : fond de nuit, titre « Spin Up » et bouton « À propos » à gauche, Gwen en pied (neutre) à droite, bien proportionnée. Le contenu s'écarte de l'encoche et de la barre de navigation Android. Pas de phrase d'accueil de Gwen à cette étape.
 - Le côté de Gwen reste un seul réglage (`COTE_GWEN_PAR_DEFAUT`) : si on la passe à gauche, le titre et le bouton passent à droite d'eux-mêmes.
