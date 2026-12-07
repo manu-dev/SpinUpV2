@@ -100,6 +100,8 @@ Choix techniques retenus pour l'étape (déjà validés avec Manu) : APK compil�
 
 **Agents** : testeur, relecteur. **Interface / Gwen** : non.
 
+**Statut** : ⏳ en attente de validation de Manu (faite le 2026-12-07). `npm test` : 1 test vert ; `npm run typecheck` : sans erreur ; `expo-doctor` : 20/20.
+
 ---
 
 ### Tâche 4 — Ranger le projet : dossier `src/` et point d'entrée
