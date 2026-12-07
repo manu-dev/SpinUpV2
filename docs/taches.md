@@ -183,7 +183,7 @@ Choix techniques retenus pour l'étape (déjà validés avec Manu) : APK compil�
 
 **Agents** : relecteur, gardien-charte. **Interface / Gwen** : oui.
 
-**Statut** : 🟡 réalisée le 2026-12-08, en attente de validation par Manu sur son téléphone. expo-router 58.0.34 ; écrans `app/index.tsx` (Accueil) et `app/a-propos.tsx` (nom et version lus dans `app.json`) ; habillage sombre dans `src/theme/navigation.ts` ; bouton réutilisable `src/components/BoutonHolo.tsx`. `App.tsx` et `index.ts` supprimés (point d'entrée `expo-router/entry`). `npm test` : 30 tests verts ; `npm run typecheck` : sans erreur ; `expo-doctor` : 20/20 ; bundle Android compilé. Relecteur : accepté. Gardien-charte : conforme. Remarques reportées à la tâche 12 : `userInterfaceStyle` encore à `light` dans `app.json` (à passer en `dark`), fond de l'icône adaptative à prendre dans le thème.
+**Statut** : ✅ validée par Manu le 2026-12-08 (Accueil → À propos → retour fonctionnent sur son téléphone, sans bandeau blanc). expo-router 58.0.34 ; écrans `app/index.tsx` (Accueil) et `app/a-propos.tsx` (nom et version lus dans `app.json`) ; habillage sombre dans `src/theme/navigation.ts` ; bouton réutilisable `src/components/BoutonHolo.tsx`. `App.tsx` et `index.ts` supprimés (point d'entrée `expo-router/entry`). `npm test` : 30 tests verts ; `npm run typecheck` : sans erreur ; `expo-doctor` : 20/20 ; bundle Android compilé. Relecteur : accepté. Gardien-charte : conforme. Remarques reportées à la tâche 12 : `userInterfaceStyle` encore à `light` dans `app.json` (à passer en `dark`), fond de l'icône adaptative à prendre dans le thème.
 
 ---
 
