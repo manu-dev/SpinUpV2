@@ -1,3 +1,5 @@
+> **Note Spin Up V2** : ce fichier vient du modèle Expo. En cas de contradiction, **CLAUDE.md et `docs/taches.md` priment** (arborescence, navigation, outils). Seul le rappel « vérifier la documentation de la version d'Expo utilisée » est à suivre ici.
+
 This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
 
 ## Expo has changed — do not trust your training data

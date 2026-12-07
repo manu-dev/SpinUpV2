@@ -13,6 +13,7 @@ Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage sim
 ### Modifié
 - `App.tsx` et `index.ts` portent maintenant un commentaire en français expliquant leur rôle.
 - Le projet s'appelle « Spin Up V2 » (identifiant `spin-up-v2`).
+- Après relecture : commentaires d'`App.tsx` et `index.ts` complétés et entièrement en français, les fichiers de signature Android (`*.keystore`) sont exclus de git, et `AGENTS.md` précise que CLAUDE.md prime en cas de contradiction.
 
 ## 2026-12-07
 ### Ajouté

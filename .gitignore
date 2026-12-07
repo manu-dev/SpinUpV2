@@ -43,6 +43,7 @@ yarn-error.*
 # Spin Up V2 : ajouts
 *.apk
 *.aab
+*.keystore
 .env*
 npm-debug.log*
 yarn-debug.log*
