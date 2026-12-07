@@ -3,6 +3,11 @@
 Chaque tâche terminée ajoute une entrée ici, la plus récente en haut.
 Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage simple.
 
+## 2026-12-08 (tâche 10, corrections après essai sur le téléphone)
+### Corrigé
+- Gwen apparaissait immense et cachait le titre : sur Android, une image chargée depuis l'appli prend sa hauteur réelle (1024 px) si on ne lui dit rien. Sa hauteur suit maintenant ses proportions.
+- Gwen tournait le dos au texte : dans les images d'origine, elle regarde vers la droite (`REGARD_NATUREL` passé à « droite »). À droite de l'écran, elle est donc retournée en miroir.
+
 ## 2026-12-08 (tâche 10)
 ### Ajouté
 - Le composant **GwenSprite** (`src/components/gwen/`) : il affiche Gwen selon l'expression (neutre, fière, moqueuse, sérieuse, tendre, surprise, surprise-joie), le cadrage (en pied ou en buste) et le côté de l'écran. Elle est retournée en miroir par le code quand il le faut, pour regarder vers le texte, sans aucune image en double. Les proportions sont respectées (400 x 1024 en pied, 400 x 420 en buste) : jamais déformée ni coupée.

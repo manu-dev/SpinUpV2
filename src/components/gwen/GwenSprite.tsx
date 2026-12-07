@@ -14,10 +14,10 @@ export type CoteGwen = 'gauche' | 'droite';
 /**
  * RÉGLAGE 1 : vers quel côté Gwen regarde dans les images d'origine, sans miroir.
  * À CORRIGER ICI si, sur le téléphone, elle tourne le dos au texte : inverser cette valeur
- * ('gauche' <-> 'droite') suffit, tout le reste suit. (Valeur non vérifiée à l'œil : les
- * images n'ont pas été ouvertes lors du développement, le LISEZMOI ne l'indique pas.)
+ * ('gauche' <-> 'droite') suffit, tout le reste suit. (Vérifié par Manu sur son téléphone
+ * le 2026-12-08 : dans les images d'origine, Gwen regarde vers la droite.)
  */
-export const REGARD_NATUREL: CoteGwen = 'gauche';
+export const REGARD_NATUREL: CoteGwen = 'droite';
 
 /**
  * RÉGLAGE 2 : côté de l'écran où Gwen se tient par défaut (Manu : à droite, provisoirement).
@@ -62,6 +62,10 @@ export function fautMiroir(cote: CoteGwen): boolean {
 export function styleGwen(cadrage: CadrageGwen, cote: CoteGwen): ImageStyle {
   return {
     width: '100%',
+    // height 'auto' est indispensable : pour une image chargée par require, React Native
+    // impose sinon la hauteur réelle du fichier (1024 px en pied), ce qui annule aspectRatio
+    // et rend Gwen immense (constaté sur le téléphone de Manu).
+    height: 'auto',
     aspectRatio: ratioGwen(cadrage),
     // transform: [] (et non undefined) quand il n'y a pas de miroir, pour un style toujours complet.
     transform: fautMiroir(cote) ? [{ scaleX: -1 }] : [],

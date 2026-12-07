@@ -97,6 +97,12 @@ describe('composant GwenSprite', () => {
     expect(style.width).toBe(160);
     expect(style.aspectRatio).toBeCloseTo(400 / 420);
   });
+
+  it('force height « auto » pour que la hauteur suive le ratio (sinon 1024 px sur Android)', () => {
+    for (const cadrage of CADRAGES) {
+      expect(styleGwen(cadrage, 'droite').height).toBe('auto');
+    }
+  });
 });
 
 // Dossiers des images, lus sur le disque (on ne les ouvre pas : on regarde seulement les noms).

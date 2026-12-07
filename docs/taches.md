@@ -245,6 +245,8 @@ Choix techniques retenus pour l'étape (déjà validés avec Manu) : APK compil�
 
 **Agents** : testeur, relecteur, gardien-charte. **Interface / Gwen** : oui.
 
+**Statut** : ✅ validée par Manu le 2026-12-08 (sur l'Accueil, Gwen en pied à droite, bien proportionnée, tournée vers le titre). `sprites.ts` (7 expressions × pied/buste, images « normal ») ; `GwenSprite.tsx` avec deux réglages : `COTE_GWEN_PAR_DEFAUT = 'droite'` et `REGARD_NATUREL = 'droite'` (vérifié à l'œil : dans les images, Gwen regarde à droite). Piège Android : une image `require` reçoit la hauteur du fichier (1024 px) ; `height: 'auto'` est nécessaire pour qu'`aspectRatio` s'applique. Dimensions des PNG vérifiées par leur en-tête (400 × 1024, 400 × 420). `npm test` : 77 tests verts ; `npm run typecheck` : sans erreur. Relecteur : accepté ; gardien-charte : conforme. Affichage temporaire sur l'Accueil (largeur 35 %, en dur dans l'écran) : à remplacer à la tâche 11, en sortant la largeur de Gwen dans `src/theme/` si elle sert ailleurs.
+
 ---
 
 ### Tâche 11 — Écran d'accueil avec Gwen
