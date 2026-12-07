@@ -1,8 +1,9 @@
 // src/db/index.ts : point d'entrée du dossier « db ».
-// Ce dossier contiendra tout ce qui touche à la base SQLite locale (expo-sqlite) :
-// ouverture de la base, migrations (évolutions du schéma) et accès aux données.
-// On le centralise ici pour que les écrans ne contiennent jamais de requête SQL
-// (mise en place à la tâche 8). Il est volontairement vide pour l'instant.
+// Ce dossier contient tout ce qui touche à la base SQLite locale (expo-sqlite) :
+// ouverture de la base, migrations (évolutions du schéma) et, plus tard, accès aux données.
+// On le centralise ici pour que les écrans ne contiennent jamais de requête SQL.
 
-// Export vide : garde le fichier valide en TypeScript (module).
-export {};
+export { appliquerMigrations, initialiserBase, lireVersion, NOM_BASE } from './database';
+export type { BaseMigrable, BilanMigrations } from './database';
+export { migrations } from './migrations';
+export type { Migration } from './migrations';

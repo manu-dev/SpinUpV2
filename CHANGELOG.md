@@ -3,6 +3,17 @@
 Chaque tâche terminée ajoute une entrée ici, la plus récente en haut.
 Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage simple.
 
+## 2026-12-08 (tâche 8)
+### Ajouté
+- La **base de données locale** de l'appli (fichier `spinup.db` sur le téléphone, avec expo-sqlite). Elle s'ouvre au démarrage, avant l'affichage des écrans ; l'écran de lancement reste affiché tant que les polices et la base ne sont pas prêtes.
+- Un système de **migrations numérotées** (`src/db/migrations.ts`) : chaque étape qui aura besoin d'une nouvelle table ajoutera une migration à la fin de la liste, et l'appli n'appliquera que celles qui manquent. Les données de Manu ne sont jamais effacées.
+- La **migration 1** : une petite table `meta` (clé, valeur) qui enregistre la date de première ouverture de l'appli (elle sera affichée dans « À propos » à la tâche 9).
+- Le moteur de migrations (`src/db/database.ts`) : chaque migration tourne dans une transaction. Si elle échoue, rien n'en est gardé et elle sera retentée au démarrage suivant : la base n'est jamais à moitié modifiée. Si la base est plus récente que l'appli (ancienne version réinstallée), on n'y touche pas.
+- 10 tests sur une vraie base SQLite en mémoire : base neuve, base déjà à jour, ajout d'une migration 2, migration en erreur, numérotation incorrecte (40 tests au total).
+### Modifié
+- `app/_layout.tsx` : la navigation n'apparaît qu'une fois la base prête. En cas d'erreur de base, un message d'erreur s'affiche au lieu d'une appli qui ferait semblant de marcher.
+- Ajout du module `expo-sqlite` (version 58.0.18, compatible avec Expo SDK 58). Installé avec `--force` à cause d'un conflit déjà présent et sans effet sur react-dom (module web facultatif, inutile sur Android).
+
 ## 2026-12-08 (tâche 7)
 ### Ajouté
 - La navigation entre écrans, avec **expo-router** (la solution officielle d'Expo, qui marche dans Expo Go). Chaque fichier du dossier `app/` est un écran.
