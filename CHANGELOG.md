@@ -3,6 +3,15 @@
 Chaque tâche terminée ajoute une entrée ici, la plus récente en haut.
 Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage simple.
 
+## 2026-12-08 (tâche 10)
+### Ajouté
+- Le composant **GwenSprite** (`src/components/gwen/`) : il affiche Gwen selon l'expression (neutre, fière, moqueuse, sérieuse, tendre, surprise, surprise-joie), le cadrage (en pied ou en buste) et le côté de l'écran. Elle est retournée en miroir par le code quand il le faut, pour regarder vers le texte, sans aucune image en double. Les proportions sont respectées (400 x 1024 en pied, 400 x 420 en buste) : jamais déformée ni coupée.
+- `sprites.ts` : la liste des images « normal » (une en pied, une en buste par expression). Les variantes « clin » et « parle » viendront à l'étape 4.
+- Deux réglages faciles à changer dans `GwenSprite.tsx` : `COTE_GWEN_PAR_DEFAUT` (à droite, provisoirement) et `REGARD_NATUREL` (vers où elle regarde dans les images ; à inverser si elle tourne le dos au texte sur le téléphone).
+- 25 nouveaux tests (76 au total) : chaque expression a son image en pied et en buste, le miroir n'est appliqué que d'un côté, les proportions sont bonnes.
+### Modifié
+- L'écran **Accueil** affiche provisoirement Gwen en pied sous le titre, collée à droite, pour vérifier sur le téléphone le sens de son regard et qu'elle n'est ni déformée ni coupée. La vraie composition de l'accueil viendra à la tâche 11.
+
 ## 2026-12-08 (tâche 9)
 ### Ajouté
 - L'écran **À propos** affiche maintenant l'état de la base : « Base de données : version 1 » et la **date de première ouverture** de l'appli (par exemple « Première ouverture : 8 décembre 2026 à 14 h 05 », à l'heure du téléphone). Si cette date ne change pas après avoir fermé complètement l'appli puis l'avoir rouverte, c'est la preuve que la base garde bien ses données.
