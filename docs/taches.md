@@ -224,6 +224,8 @@ Choix techniques retenus pour l'étape (déjà validés avec Manu) : APK compil�
 
 **Agents** : testeur, relecteur, gardien-charte. **Interface / Gwen** : oui (texte affiché).
 
+**Statut** : ✅ validée par Manu le 2026-12-08 (la date de première ouverture reste la même après fermeture complète d'Expo Go). Lecture dans `src/db/meta.ts` (`lireEtatBase`, `formaterDateFr` écrit à la main, heure locale) ; écran découpé en `EcranAPropos` (lecture) et `FicheAPropos` (affichage, testé sans rendu). `npm test` : 51 tests verts ; `npm run typecheck` : sans erreur ; bundle Android compilé. Relecteur : accepté ; gardien-charte : conforme (suggestion pour plus tard : panneau holographique autour du bloc base).
+
 ---
 
 ### Tâche 10 — Composant d'affichage de Gwen
