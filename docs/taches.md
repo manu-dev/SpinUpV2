@@ -23,13 +23,14 @@ Le cahier des charges ne tranche pas ces points. Merci de répondre avant la tâ
    a) Gwen en pied ou en buste ? **Réponse de Manu (2026-12-07) : en pied.**
    b) de quel côté de l'écran (ce qui décide si on la retourne en miroir) ? **Réponse de Manu (2026-12-07) : à droite, provisoirement**, tournée vers le texte (miroir en code si besoin). Le côté doit rester facile à changer (un seul réglage).
    c) en attendant le refuge animé de l'étape 4, un simple fond de nuit en dégradé bleu-vert te va-t-il ? **Réponse de Manu (2026-12-07) : un bleu nuit** (couleur tirée de la palette de `src/theme/`).
-   d) Gwen dit-elle déjà une phrase d'accueil à l'étape 1 ? Si oui, tu l'écris, ou l'agent en propose deux ou trois et tu choisis.
-4. **Deuxième écran** (concerne la tâche 7). Le cahier ne nomme pas encore les écrans. Proposition : un seul écran « À propos » (version de l'appli, état de la base de données) pour prouver que la navigation marche, sans créer d'onglets vides (Séance, Personnage…) qui seront faits à l'étape 2. D'accord ?
+   d) Gwen dit-elle déjà une phrase d'accueil à l'étape 1 ? Si oui, tu l'écris, ou l'agent en propose deux ou trois et tu choisis. **Réponse de Manu (2026-12-07) : non**, pas de phrase d'accueil à l'étape 1 (juste Gwen et le titre).
+4. **Deuxième écran** (concerne la tâche 7). Le cahier ne nomme pas encore les écrans. Proposition : un seul écran « À propos » (version de l'appli, état de la base de données) pour prouver que la navigation marche, sans créer d'onglets vides (Séance, Personnage…) qui seront faits à l'étape 2. D'accord ? **Réponse de Manu (2026-12-07) : oui**, un seul écran « À propos ».
 5. **Identifiant Android** (bloque la tâche 12). C'est le nom technique unique de l'appli, par exemple `com.manu.spinup`. **Il est définitif** : le changer plus tard crée une autre appli et fait perdre les données enregistrées sur le téléphone. Lequel veux-tu ?
-6. **Nom affiché sous l'icône** (bloque la tâche 12) : « Spin Up » ou « Spin Up V2 » pendant la cohabitation avec la V1 ?
-7. **Icône de l'appli** (bloque la tâche 12). Le kit ne contient pas d'icône. Au choix : le buste de Gwen « neutre » recadré, un logo texte provisoire, ou une image que tu fournis.
-8. **Orientation et thème** (concerne la tâche 12) : proposition d'appli en mode portrait uniquement et toujours en thème sombre (cohérent avec le refuge de nuit). D'accord ?
-9. **Sauvegarde du code en ligne** (facultatif, aucune tâche bloquée) : veux-tu un dépôt git privé en ligne (par exemple GitHub) en plus du dépôt local, pour ne pas perdre le code si le PC lâche ?
+   **Réponse de Manu (2026-12-07) : `com.manu.spinup`.** Pas de conflit possible : la V1 n'est pas une appli mobile (précisé par Manu).
+6. **Nom affiché sous l'icône** (bloque la tâche 12) : « Spin Up » ou « Spin Up V2 » pendant la cohabitation avec la V1 ? **Réponse de Manu (2026-12-07) : « SpinUp »** (en un mot). La V1 n'est pas une appli mobile, il n'y a donc pas de confusion possible sur le téléphone.
+7. **Icône de l'appli** (bloque la tâche 12). Le kit ne contient pas d'icône. Au choix : le buste de Gwen « neutre » recadré, un logo texte provisoire, ou une image que tu fournis. **Réponse de Manu (2026-12-07) : le buste de Gwen « neutre »**, recadré sur le visage. Pour la tâche 12 seulement, l'agent développeur (et le gardien-charte) ont le droit d'ouvrir une seule fois ce sprite de `assets/gwen/buste/` pour fabriquer l'icône.
+8. **Orientation et thème** (concerne la tâche 12) : proposition d'appli en mode portrait uniquement et toujours en thème sombre (cohérent avec le refuge de nuit). D'accord ? **Réponse de Manu (2026-12-07) : oui**, portrait uniquement et thème sombre permanent.
+9. **Sauvegarde du code en ligne** (facultatif, aucune tâche bloquée) : veux-tu un dépôt git privé en ligne (par exemple GitHub) en plus du dépôt local, pour ne pas perdre le code si le PC lâche ? **Réponse de Manu (2026-12-07) : oui, dépôt privé GitHub** (Manu a déjà un compte). À mettre en place quand Manu le décide ; ensuite, envoi du code après chaque tâche validée.
 
 ## Étape 1 — Fondations
 
