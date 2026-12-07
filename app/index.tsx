@@ -1,50 +1,76 @@
 // app/index.tsx : écran d'Accueil (première page affichée à l'ouverture de l'appli).
-// Provisoire : titre « Spin Up » et un bouton vers l'écran À propos, pour prouver que la
-// navigation marche. Gwen (en pied, neutre) y est affichée TEMPORAIREMENT pour la tâche 10 ;
-// sa vraie composition et le fond de nuit en dégradé arrivent à la tâche 11.
+// Composition définitive de l'étape 1 (décisions de Manu, Q3) : fond bleu nuit uni, titre
+// « Spin Up » et bouton « À propos » à gauche, Gwen en pied (expression neutre) à droite.
+// Pas de phrase d'accueil de Gwen à cette étape.
 // Toutes les couleurs, tailles et polices viennent de src/theme/ (règle 5 de CLAUDE.md).
 
 import { Link } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { StyleSheet, Text, View } from 'react-native';
-import { BoutonHolo, COTE_GWEN_PAR_DEFAUT, GwenSprite } from '../src/components';
-import { colors, fontFamily, fontSize, lineHeight, spacing } from '../src/theme';
+import {
+  BoutonHolo,
+  COTE_GWEN_PAR_DEFAUT,
+  FondNuit,
+  GwenSprite,
+  sensRangeeAvecGwen,
+} from '../src/components';
+import {
+  colors,
+  fontFamily,
+  fontSize,
+  lineHeight,
+  spacing,
+  LARGEUR_GWEN_ACCUEIL,
+} from '../src/theme';
 
 /**
  * Écran d'Accueil.
  * Reçoit : rien (expo-router l'affiche pour l'adresse « / »).
- * Renvoie : le titre « Spin Up » centré sur le fond de nuit, et le bouton « À propos ».
- * Il n'utilise aucun hook, ce qui permet de le tester sans moteur de rendu.
+ * Renvoie : le fond de nuit, et par-dessus, en zone sûre, le titre et le bouton « À propos »
+ * à gauche, Gwen en pied à droite.
+ * Pourquoi SafeAreaView (un composant) et pas le hook useSafeAreaInsets ? Il garde l'écran
+ * sans hook, donc testable en l'appelant comme une fonction ; il écarte le contenu de
+ * l'encoche et de la barre de navigation Android.
  */
 export default function EcranAccueil() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.titre}>Spin Up</Text>
-      {/* Affichage temporaire (tâche 10) : Gwen en pied, collée au côté par défaut, pour
-          vérifier à l'œil le sens du regard (miroir) et l'absence de déformation ou de coupure. */}
-      <GwenSprite expression="neutre" cadrage="pied" style={styles.gwen} />
-      {/* asChild : le lien transmet sa navigation au bouton au lieu d'ajouter un texte cliquable. */}
-      <Link href="/a-propos" asChild>
-        <BoutonHolo libelle="À propos" />
-      </Link>
-    </View>
+    <FondNuit>
+      <SafeAreaView style={styles.zoneSure}>
+        <View style={styles.colonneTexte}>
+          {/* accessibilityRole « header » : lu comme titre de page par le lecteur d'écran. */}
+          <Text style={styles.titre} accessibilityRole="header">
+            Spin Up
+          </Text>
+          {/* asChild : le lien transmet sa navigation au bouton au lieu d'ajouter un texte cliquable. */}
+          <Link href="/a-propos" asChild>
+            <BoutonHolo libelle="À propos" />
+          </Link>
+        </View>
+        {/* Gwen est du côté COTE_GWEN_PAR_DEFAUT ; le sens de la rangée (zoneSure) place le texte
+            de l'autre côté. Collée en bas (alignSelf) pour qu'elle se tienne debout au bord. */}
+        <GwenSprite expression="neutre" cadrage="pied" style={styles.gwen} />
+      </SafeAreaView>
+    </FondNuit>
   );
 }
 
-// Fond de nuit plein écran, titre centré, bouton sous le titre avec une vraie respiration.
+// Deux colonnes : le texte (centré verticalement) et Gwen (en bas), dans le sens qui met
+// Gwen du côté réglé par COTE_GWEN_PAR_DEFAUT.
 const styles = StyleSheet.create({
-  container: {
+  zoneSure: {
     flex: 1,
-    alignItems: 'center',
+    flexDirection: sensRangeeAvecGwen(COTE_GWEN_PAR_DEFAUT),
+    paddingHorizontal: spacing.lg,
+  },
+  colonneTexte: {
+    flex: 1,
     justifyContent: 'center',
+    alignItems: 'flex-start',
     gap: spacing.xxl,
-    backgroundColor: colors.fond.nuit,
   },
   gwen: {
-    // Largeur fixée ici ; la hauteur suit les proportions en pied (aspectRatio 400/1024).
-    // 35 % garde Gwen entière avec le titre et le bouton sur un petit téléphone.
-    width: '35%',
-    // Placée du même côté que le réglage unique, sinon le miroir ne se verrait pas.
-    alignSelf: COTE_GWEN_PAR_DEFAUT === 'droite' ? 'flex-end' : 'flex-start',
+    width: LARGEUR_GWEN_ACCUEIL,
+    alignSelf: 'flex-end',
   },
   titre: {
     color: colors.texte.principal,

@@ -255,7 +255,7 @@ Choix techniques retenus pour l'étape (déjà validés avec Manu) : APK compil�
 
 **Objectif** : composer l'écran d'accueil de l'étape 1 : fond de nuit du thème, Gwen « neutre » en image fixe, titre « Spin Up », accès à l'écran À propos.
 
-**Déroulé prévu** : un composant de fond (dégradé de nuit tiré du thème, par exemple avec `expo-linear-gradient` installé via `npx expo install`), mise en page de l'Accueil avec `GwenSprite`, éventuelle phrase d'accueil de Gwen selon la réponse à Q3d (le texte exact est validé par Manu, ton de Gwen respecté). Tenir compte des encoches et de la barre de navigation Android (zones sûres).
+**Déroulé prévu** : un composant de fond (bleu nuit uni tiré du thème, d'après Q3c : pas de dégradé, pas de dépendance ajoutée), mise en page de l'Accueil avec `GwenSprite`, sans phrase d'accueil de Gwen (Q3d). Tenir compte des encoches et de la barre de navigation Android (zones sûres).
 
 **Fichiers concernés** : `src/components/FondNuit.tsx`, `app/index.tsx`, éventuellement `src/theme/colors.ts` (couleurs du dégradé).
 
@@ -266,6 +266,8 @@ Choix techniques retenus pour l'étape (déjà validés avec Manu) : APK compil�
 - aucune couleur écrite à la main dans l'écran.
 
 **Agents** : testeur (rendu sans erreur), relecteur, gardien-charte. **Interface / Gwen** : oui.
+
+**Statut** : ⏳ réalisée le 2026-12-08, en attente de validation sur le téléphone de Manu. `FondNuit` (bleu nuit uni `colors.fond.nuit`), Accueil en deux colonnes dans `SafeAreaView` : titre « Spin Up » et bouton À propos d'un côté, Gwen neutre en pied de l'autre. Largeur de Gwen sortie dans `src/theme/miseEnPage.ts` (`LARGEUR_GWEN_ACCUEIL = '45%'`, contre 35 % à la tâche 10) ; la colonne de texte suit `COTE_GWEN_PAR_DEFAUT` (`sensRangeeAvecGwen`). Relecteur : accepté ; gardien-charte : conforme. À vérifier sur le téléphone : proportions de Gwen à 45 %, rien sous l'encoche ni la barre de navigation, aller-retour vers À propos.
 
 ---
 

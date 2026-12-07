@@ -3,6 +3,16 @@
 Chaque tâche terminée ajoute une entrée ici, la plus récente en haut.
 Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage simple.
 
+## 2026-12-08 (tâche 11)
+### Ajouté
+- Le composant **FondNuit** (`src/components/FondNuit.tsx`) : fond bleu nuit uni, tiré de la palette du thème (pas de dégradé, donc aucune nouvelle dépendance), partagé par les écrans.
+- Un réglage de mise en page dans `src/theme/miseEnPage.ts` : la largeur de Gwen sur l'Accueil (45 % de l'écran), au lieu de l'écrire dans l'écran.
+### Modifié
+- L'écran **Accueil** a sa composition définitive : fond de nuit, titre « Spin Up » et bouton « À propos » à gauche, Gwen en pied (neutre) à droite, bien proportionnée. Le contenu s'écarte de l'encoche et de la barre de navigation Android. Pas de phrase d'accueil de Gwen à cette étape.
+- Le côté de Gwen reste un seul réglage (`COTE_GWEN_PAR_DEFAUT`) : si on la passe à gauche, le titre et le bouton passent à droite d'eux-mêmes.
+- Le titre « Spin Up » est annoncé comme titre de page par le lecteur d'écran.
+- 14 nouveaux tests pour l'Accueil (91 au total).
+
 ## 2026-12-08 (tâche 10, corrections après essai sur le téléphone)
 ### Corrigé
 - Gwen apparaissait immense et cachait le titre : sur Android, une image chargée depuis l'appli prend sa hauteur réelle (1024 px) si on ne lui dit rien. Sa hauteur suit maintenant ses proportions.

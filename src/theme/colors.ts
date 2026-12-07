@@ -20,7 +20,8 @@ export const colors = {
     // Fond principal des écrans : le bleu nuit du bas du ciel de la maquette.
     // Choisi très sombre pour que le cyan holographique ressorte sans éblouir.
     nuit: '#071226',
-    // Haut du ciel, un cran plus clair : servira au dégradé de nuit (tâche 11).
+    // Haut du ciel, un cran plus clair : réservé à un éventuel dégradé ou fond
+    // de panneau. Non utilisé à l'étape 1 : Manu a choisi un bleu nuit uni (Q3c).
     nuitClaire: '#0E2240',
     // Fond opaque des panneaux holographiques (bulles de Gwen, cartes).
     panneau: '#0A2A36',

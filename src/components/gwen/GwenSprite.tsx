@@ -55,6 +55,17 @@ export function fautMiroir(cote: CoteGwen): boolean {
 }
 
 /**
+ * Donne le sens d'une rangée « texte + Gwen » pour que Gwen soit du bon côté.
+ * Pourquoi ? Le côté de Gwen doit rester un seul réglage (Manu, Q3b) : si on la passe à
+ * gauche, la colonne de texte doit passer à droite d'elle-même, sinon Gwen regarderait le bord.
+ * Reçoit : le côté de Gwen. Renvoie : 'row' (texte puis Gwen) si elle est à droite,
+ * 'row-reverse' si elle est à gauche.
+ */
+export function sensRangeeAvecGwen(cote: CoteGwen): 'row' | 'row-reverse' {
+  return cote === 'droite' ? 'row' : 'row-reverse';
+}
+
+/**
  * Construit le style de l'image de Gwen (proportions et miroir).
  * Reçoit : le cadrage et le côté. Renvoie : un style avec width 100 % (la largeur réelle est
  * décidée par l'écran qui l'utilise), aspectRatio du cadrage, et scaleX -1 si miroir.

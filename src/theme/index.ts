@@ -17,4 +17,5 @@ export {
   type NomPolice,
 } from './typography';
 export { themeNavigation, optionsEcrans } from './navigation';
+export { LARGEUR_GWEN_ACCUEIL } from './miseEnPage';
 export { rapportContraste, luminance, hexVersRvb } from './contraste';

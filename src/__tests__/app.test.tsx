@@ -14,7 +14,7 @@ import { isValidElement, type ReactElement, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { FicheAPropos, lignesBase, lireInfosAppli, type LectureBase } from '../../app/a-propos';
 import EcranAccueil from '../../app/index';
-import { BoutonHolo } from '../components';
+import { BoutonHolo, FondNuit } from '../components';
 import { colors, fontFamily, optionsEcrans, themeNavigation } from '../theme';
 
 // Sous Jest, expo-constants est remplacé par une version factice qui ne connaît pas app.json
@@ -74,10 +74,12 @@ describe('écran Accueil', () => {
     expect(styleDe(titre!).fontWeight).toBeUndefined();
   });
 
-  // Charte : la racine est un conteneur sur le fond de nuit.
-  it('a pour racine un conteneur sur le fond de nuit', () => {
-    expect(elements[0].type).toBe(View);
-    expect(styleDe(elements[0]).backgroundColor).toBe(colors.fond.nuit);
+  // Charte : la racine est le composant FondNuit, qui rend un conteneur sur le fond de nuit.
+  it('a pour racine le fond de nuit du thème', () => {
+    expect(elements[0].type).toBe(FondNuit);
+    const fond = FondNuit({});
+    expect(fond.type).toBe(View);
+    expect(styleDe(fond).backgroundColor).toBe(colors.fond.nuit);
   });
 
   // Critère de la tâche : le bouton « À propos » mène à l'écran À propos.
