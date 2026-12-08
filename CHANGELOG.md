@@ -3,6 +3,13 @@
 Chaque tâche terminée ajoute une entrée ici, la plus récente en haut.
 Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage simple.
 
+## 2026-12-08 (conception, hors tâche)
+### Modifié
+- **Refonte du cœur du jeu**, décidée avec Claude dans le chat : le jeu part maintenant d'objectifs fixés avec Gwen (programme, séances, Bilan, quêtes de chapitre). Huit qualités du pongiste à la place des quatre caractéristiques ; points de caractéristique, constellations fixes et titres supprimés ; nouveau barème d'XP ; Bilan à sept tests ; consigne du club ; ciel de carrière.
+- `CLAUDE.md` : sections « Mécaniques principales » et « Étapes de développement » réécrites ; Gwen devient la « grande sœur du club ».
+- `docs/cahier-des-charges.md` remplacé par la dernière version du cahier des charges.
+- `docs/taches.md` : avertissement sur la refonte avant de planifier l'étape 2.
+
 ## 2026-12-08 (tâche 12)
 ### Ajouté
 - L'**icône de l'appli** : le visage de Gwen (buste « neutre ») dans un médaillon rond bordé de cyan, sur le bleu nuit du thème. Une version adaptée aux icônes rondes ou carrées d'Android, et une image pour l'écran de lancement. Elles sont rangées dans `assets/app/` (les images de Gwen ne sont pas touchées).

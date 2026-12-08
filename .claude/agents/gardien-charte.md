@@ -1,6 +1,6 @@
 ---
 name: gardien-charte
-description: À utiliser quand une tâche touche l'interface ou les textes de Gwen, pour vérifier la cohérence visuelle (style anime, interface holographique) et le ton de Gwen, en lecture seule.
+description: À utiliser quand une tâche touche l'interface ou les textes de Gwen, pour vérifier la cohérence visuelle (style anime, interface en lumière d'étoiles) et le ton de Gwen, en lecture seule.
 tools: Read, Grep, Glob
 model: sonnet
 ---
@@ -13,7 +13,8 @@ Référence visuelle : `assets/references/maquette-styles.png`, écran de gauche
 
 Vérifie l'interface :
 - uniquement les couleurs, polices et composants de `src/theme/` ;
-- style anime moderne, interface holographique bleu-vert discrète ;
+- style anime moderne, interface en lumière d'étoiles (lueur turquoise discrète), sans aspect science-fiction ;
+- univers réaliste avec une touche de magie céleste : pas de vocabulaire fantasy (« guilde ») ni futuriste ;
 - un seul bouton principal par écran ;
 - textes lisibles sur un petit écran (contraste, taille), y compris sur fond de décor ;
 - l'écran fonctionne en mode portrait sur téléphone Android.

@@ -8,6 +8,10 @@ Légende :
 - **Agents** : qui intervient après le développeur. Le gardien-charte n'intervient que si la tâche touche l'interface ou les textes de Gwen.
 - **Bloquée par Qn** : la tâche attend la réponse de Manu à la question n ci-dessous.
 
+## ⚠️ Refonte du cœur du jeu (8 déc. 2026)
+
+Le cœur du jeu a été repensé (voir `CLAUDE.md`, « Mécaniques principales », et `docs/cahier-des-charges.md`). Les points de caractéristique, les quatre caractéristiques, les huit constellations fixes et les titres sont **supprimés** : ils sont remplacés par les huit qualités, les objectifs fixés avec Gwen et le ciel de carrière. L'étape 1 n'est pas concernée et se termine normalement (tâches 13 à 15). **Avant d'écrire les tâches de l'étape 2, l'architecte relit le nouveau plan dans `CLAUDE.md`** et ne planifie rien qui dépende des mécaniques supprimées.
+
 ## Questions pour Manu
 
 Le cahier des charges ne tranche pas ces points. Merci de répondre avant la tâche indiquée.

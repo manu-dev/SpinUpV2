@@ -27,3 +27,11 @@ Dans chaque expression, les variantes « clin » et « parle » ont exactement l
 
 Étape 1 : seules les images « normal » sont utilisées (images fixes).
 Étape 4 : les variantes « clin » et « parle » servent à l'animation.
+
+## notifs/ — relance de Gwen en escalade
+Bustes carrés détourés (fond transparent), utilisés pour les notifications de relance :
+- `gwen_notif_1_rappel.png` : sourire faussement gentil, elle tapote sa montre (1re notif)
+- `gwen_notif_2_megaphone.png` : elle hurle au mégaphone (2e notif)
+- `gwen_notif_3_rage.png` : colère comique, mégaphone écrasé, aura de flammes (3e notif)
+`planche_source.png` est la planche d'origine sur fond fuchsia.
+Règles : 3 notifs/jour max, jamais pendant les heures de sommeil, les jours de repos, en juillet ou en cas de blessure déclarée.

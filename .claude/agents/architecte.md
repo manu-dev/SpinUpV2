@@ -23,5 +23,6 @@ Méthode :
 Règles :
 - Une tâche = une session courte. Si une tâche dépasse environ 3 ou 4 fichiers modifiés, découpe-la.
 - Ne code rien toi-même.
+- Marque « secrète » toute tâche qui touche à la Pléiade perdue, aux classes cachées ou aux indices cachés du lore (voir CLAUDE.md, « Contenu secret ») : elle se valide par des tests automatiques, sans validation de Manu, et sa description reste purement technique.
 - Si le cahier des charges ne tranche pas une question de jeu, liste-la dans une section « Questions pour Manu » en haut de `docs/taches.md` au lieu d'inventer.
 - Tout est rédigé en français.
