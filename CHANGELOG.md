@@ -3,6 +3,10 @@
 Chaque tâche terminée ajoute une entrée ici, la plus récente en haut.
 Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage simple.
 
+## 2026-12-08 (tâche 13)
+### Ajouté
+- L'outil de compilation d'Expo (**eas-cli**) est installé sur le PC, et Manu y est connecté avec son compte Expo. Le projet est prêt pour la configuration du premier APK.
+
 ## 2026-12-08 (conception, hors tâche)
 ### Modifié
 - **Refonte du cœur du jeu**, décidée avec Claude dans le chat : le jeu part maintenant d'objectifs fixés avec Gwen (programme, séances, Bilan, quêtes de chapitre). Huit qualités du pongiste à la place des quatre caractéristiques ; points de caractéristique, constellations fixes et titres supprimés ; nouveau barème d'XP ; Bilan à sept tests ; consigne du club ; ciel de carrière.

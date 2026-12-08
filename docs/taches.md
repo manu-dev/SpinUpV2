@@ -311,6 +311,8 @@ Choix techniques retenus pour l'étape (déjà validés avec Manu) : APK compil�
 
 **Agents** : aucun. **Interface / Gwen** : non.
 
+**Statut** : ✅ faite le 2026-12-08. eas-cli 28.2.0 installé dans `C:\Users\ecuza\AppData\Roaming\npm\` ; `eas whoami` affiche le compte `mionyxx` (Manu est aussi propriétaire de l'équipe `mionyxxs-team` : vérifier à la tâche 14 sous quel compte se trouve le projet « SpinUp » déjà créé sur expo.dev). Lancer `eas.cmd` (et non `eas`) dans PowerShell, qui bloque les scripts `.ps1`.
+
 ---
 
 ### Tâche 14 — Configurer EAS Build (profil « preview » en APK)
