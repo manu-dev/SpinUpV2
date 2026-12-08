@@ -3,7 +3,11 @@
 Chaque tâche terminée ajoute une entrée ici, la plus récente en haut.
 Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage simple.
 
-## 2026-12-08 (tâche 15, en cours)
+## 2026-12-08 (tâche 15) — fin de l'étape 1, version 0.1.0
+### Ajouté
+- **Premier APK** de SpinUp, compilé dans le cloud par Expo et installé sur le téléphone de Manu. L'appli s'ouvre sans le PC ni Expo Go : accueil avec Gwen, page « À propos », base de données. La clé de signature Android est gardée chez Expo pour toutes les mises à jour.
+- Étiquette git **v0.1.0** : l'étape 1 (fondations) est terminée.
+
 ### Corrigé
 - La première compilation de l'APK échouait chez Expo dès l'installation des dépendances : une bibliothèque tirée par la navigation (`react-dom`) arrivait dans une version plus récente que `react`, ce que l'installateur du cloud refuse. `react-dom` est maintenant déclaré dans la même version que `react` (19.3.0).
 

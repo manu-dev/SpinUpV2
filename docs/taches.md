@@ -358,3 +358,7 @@ Choix techniques retenus pour l'étape (déjà validés avec Manu) : APK compil�
 - l'appli V1 n'a pas été touchée.
 
 **Agents** : relecteur (vérifie le journal et l'étiquette git). **Interface / Gwen** : non (déjà vérifié aux tâches précédentes).
+
+**Statut** : ✅ validée par Manu le 2026-12-08 : APK installé sur son téléphone, l'appli fonctionne correctement (liste de vérification de l'étape 1). Premier build EAS en échec à l'installation des dépendances (`react-dom` 19.3.1 tiré en dépendance indirecte, incompatible avec `react` 19.3.0 sous le `npm ci` strict d'EAS) ; corrigé en déclarant `react-dom` 19.3.0. Build réussi : https://expo.dev/accounts/mionyxx/projects/spinup/builds/839721b1-6fad-4e9b-ba9e-fdbfd18ef822. Clé de signature Android générée par EAS et conservée sur les serveurs Expo. Étiquette git `v0.1.0`.
+
+**Étape 1 terminée.**
