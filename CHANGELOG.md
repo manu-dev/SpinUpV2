@@ -3,6 +3,10 @@
 Chaque tâche terminée ajoute une entrée ici, la plus récente en haut.
 Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage simple.
 
+## 2026-12-08 (tâche 15, en cours)
+### Corrigé
+- La première compilation de l'APK échouait chez Expo dès l'installation des dépendances : une bibliothèque tirée par la navigation (`react-dom`) arrivait dans une version plus récente que `react`, ce que l'installateur du cloud refuse. `react-dom` est maintenant déclaré dans la même version que `react` (19.3.0).
+
 ## 2026-12-08 (tâche 14)
 ### Ajouté
 - Le projet est relié au projet Expo **@mionyxx/spinup** (créé par `eas init`) : son identifiant et le compte propriétaire sont inscrits dans `app.config.ts`.
