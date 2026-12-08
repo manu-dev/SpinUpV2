@@ -3,6 +3,11 @@
 Chaque tâche terminée ajoute une entrée ici, la plus récente en haut.
 Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage simple.
 
+## 2026-12-08 (tâche 14)
+### Ajouté
+- Le projet est relié au projet Expo **@mionyxx/spinup** (créé par `eas init`) : son identifiant et le compte propriétaire sont inscrits dans `app.config.ts`.
+- `eas.json` : un profil **« preview »** qui fabrique un fichier APK à installer directement sur le téléphone, et un profil « production » gardé pour plus tard. Aucune clé ni aucun secret n'est ajouté au dépôt.
+
 ## 2026-12-08 (tâche 13)
 ### Ajouté
 - L'outil de compilation d'Expo (**eas-cli**) est installé sur le PC, et Manu y est connecté avec son compte Expo. Le projet est prêt pour la configuration du premier APK.

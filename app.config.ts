@@ -52,9 +52,12 @@ export const IDENTIFIANT_ANDROID = 'com.manu.spinup';
 const config: ExpoConfig = {
   // Nom affiché sous l'icône du téléphone, en un mot (réponse de Manu à Q6).
   name: 'SpinUp',
-  // Nom technique du projet chez Expo. Il doit être celui du projet « SpinUp » déjà créé
-  // par Manu sur expo.dev, que `eas init` reliera (tâche 14) : à vérifier à ce moment-là.
+  // Nom technique du projet chez Expo : doit rester celui du projet @mionyxx/spinup
+  // créé par `eas init` (tâche 14), sinon EAS refuse de compiler.
   slug: 'spinup',
+  // Compte Expo propriétaire du projet : le compte personnel de Manu, pas son équipe
+  // (mionyxxs-team). Le préciser évite qu'EAS hésite entre les deux comptes.
+  owner: 'mionyxx',
   scheme: 'spinup',
   // Première version jouable : 0.1.0 ; la 1.0.0 sera la bascule depuis la V1.
   version: '0.1.0',
@@ -95,6 +98,14 @@ const config: ExpoConfig = {
     'expo-router',
     'expo-sqlite',
   ],
+  extra: {
+    eas: {
+      // Identifiant du projet EAS donné par `eas init` (tâche 14). Ce n'est pas un secret :
+      // il dit seulement à EAS Build à quel projet rattacher les compilations.
+      // `eas init` ne peut pas l'écrire lui-même dans un app.config.ts, d'où l'ajout à la main.
+      projectId: '26318585-d2f5-421e-aa88-d69af82284d5',
+    },
+  },
 };
 
 export default config;
