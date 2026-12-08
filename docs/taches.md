@@ -40,6 +40,7 @@ Le cahier des charges ne tranche pas ces points. Merci de répondre avant la tâ
 
 10. **Point de départ et plafond avant le premier Bilan** (bloque les tâches 16, 17, 29 et 30). On part de zéro et le Bilan n'arrive qu'à l'étape 3.
     a) **Valeurs de départ des exercices** : (i) l'agent propose des valeurs prudentes pour chaque exercice (par exemple chaise 30 s, 2 séries), écrites dans un seul fichier, et tu les corriges après tes premières séances ; ou (ii) la première fois qu'un exercice apparaît, il n'y a pas d'objectif : tu fais ce que tu peux confortablement, et ce chiffre devient ton point de départ ?
+       **Réponse de Manu (2026-12-08) : (ii).** La première fois qu'un exercice apparaît, pas d'objectif : Manu fait ce qu'il peut confortablement, et ce chiffre devient son point de départ.
     b) **Plafond provisoire des micro-progressions** tant qu'aucun Bilan n'existe : (i) aucun plafond, seulement la limite de deux micro-progressions par exercice et par semaine ; (ii) l'objectif ne dépasse jamais ta meilleure valeur réellement réalisée plus une petite marge (à fixer) ; (iii) autre règle ?
 11. **Quand une micro-progression se déclenche, et ce qu'est un record** (bloque les tâches 29 à 31). L'ancienne règle (les points de caractéristique) est supprimée et rien ne la remplace dans le cahier.
     a) Proposition : objectif atteint sur toutes les séries, note d'effort de la séance à 8 ou moins et aucune douleur signalée → la fois suivante, l'objectif monte d'un cran (+1 s, +2 pas…), dans la limite de deux par semaine. D'accord, ou autre condition ?
@@ -59,6 +60,7 @@ Le cahier des charges ne tranche pas ces points. Merci de répondre avant la tâ
     d) Un jour sans séance prévue (vendredi, dimanche libre) : peux-tu quand même lancer une séance si tu en as envie, ou seulement la mini-quête ?
 15. **Douleurs et blessures** (bloque les tâches 16, 24, 44 et 45 ; concerne la 48).
     a) Liste des zones proposée : épaule, coude, poignet et avant-bras, haut du dos, bas du dos, hanche, cuisse, genou, mollet, cheville, autre. À compléter ou corriger ?
+       **Réponse de Manu (2026-12-08) : liste adoptée telle quelle.**
     b) Une douleur signalée en fin de séance ou le mardi, sans déclarer de blessure : quel effet ? Proposition : les exercices qui sollicitent cette zone sont retirés des séances pendant quelques jours (combien ?), et Gwen propose le bouton blessure si la douleur revient.
     c) Blessure déclarée : les séances continuent sans la zone touchée, ou elles s'arrêtent jusqu'à ce que tu déclares la blessure guérie ?
     d) Au retour : reprise aux objectifs d'avant, ou objectifs baissés quelque temps ?
