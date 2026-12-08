@@ -17,12 +17,12 @@ import EcranAccueil from '../../app/index';
 import { BoutonHolo, FondNuit } from '../components';
 import { colors, fontFamily, optionsEcrans, themeNavigation } from '../theme';
 
-// Sous Jest, expo-constants est remplacé par une version factice qui ne connaît pas app.json
-// (expoConfig vide) : on lui donne la vraie configuration du projet, comme le fait l'appli
-// sur le téléphone, pour vérifier que l'écran À propos affiche bien ce que déclare app.json.
+// Sous Jest, expo-constants est remplacé par une version factice qui ne connaît pas
+// app.config.ts (expoConfig vide) : on lui donne la vraie configuration du projet, comme le
+// fait l'appli sur le téléphone, pour vérifier que l'écran À propos affiche bien ce qu'elle déclare.
 jest.mock('expo-constants', () => ({
   __esModule: true,
-  default: { expoConfig: jest.requireActual('../../app.json').expo },
+  default: { expoConfig: jest.requireActual('../../app.config').default },
 }));
 
 /**
@@ -111,7 +111,7 @@ describe('écran À propos', () => {
     etat: { version: 1, premiereOuverture: new Date(2026, 11, 8, 14, 5).toISOString() },
   };
 
-  // Critère de la tâche 7 : la version de l'appli est affichée, telle que déclarée dans app.json.
+  // Critère de la tâche 7 : la version de l'appli est affichée, telle que déclarée dans app.config.ts.
   it("affiche le nom et la version lus dans la configuration de l'appli", () => {
     const { nom, version } = lireInfosAppli();
     const textes = textesFiche(lue);
@@ -120,13 +120,14 @@ describe('écran À propos', () => {
     expect(textes).toContain(`Version ${version}`);
   });
 
-  // Le nom et la version affichés sont ceux de app.json (pas des valeurs recopiées à la main).
-  it('lit la version déclarée dans app.json', () => {
-    const appJson = jest.requireActual('../../app.json') as {
-      expo: { name: string; version: string };
+  // Le nom et la version affichés sont ceux de app.config.ts (pas des valeurs recopiées à la main).
+  it('lit la version déclarée dans app.config.ts', () => {
+    const config = jest.requireActual('../../app.config').default as {
+      name: string;
+      version: string;
     };
 
-    expect(lireInfosAppli()).toEqual({ nom: appJson.expo.name, version: appJson.expo.version });
+    expect(lireInfosAppli()).toEqual({ nom: config.name, version: config.version });
   });
 
   // Critère de la tâche 9 : « Base de données : version 1 » et la date de première ouverture.

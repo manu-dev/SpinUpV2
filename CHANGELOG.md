@@ -3,6 +3,19 @@
 Chaque tâche terminée ajoute une entrée ici, la plus récente en haut.
 Format : date, puis ce qui a été ajouté, modifié ou corrigé, en langage simple.
 
+## 2026-12-08 (tâche 12)
+### Ajouté
+- L'**icône de l'appli** : le visage de Gwen (buste « neutre ») dans un médaillon rond bordé de cyan, sur le bleu nuit du thème. Une version adaptée aux icônes rondes ou carrées d'Android, et une image pour l'écran de lancement. Elles sont rangées dans `assets/app/` (les images de Gwen ne sont pas touchées).
+- Le script `scripts/generer-icones-appli.py` qui fabrique ces trois images. Il lit les couleurs dans la charte : si la palette change, il suffit de le relancer.
+- 6 tests qui vérifient la configuration (97 au total), dont un verrou sur l'identifiant Android.
+### Modifié
+- L'appli a son identité définitive : nom **SpinUp** sous l'icône, identifiant Android **com.manu.spinup** (à ne plus jamais changer), version **0.1.0**, portrait uniquement, thème sombre permanent.
+- L'écran de lancement est maintenant bleu nuit, avec le médaillon de Gwen au centre (au lieu du blanc par défaut).
+- `app.json` est remplacé par `app.config.ts`, commenté, qui prend le bleu nuit directement dans la charte au lieu de le recopier.
+- Le nom technique du projet Expo devient `spinup`, pour correspondre au projet « SpinUp » déjà créé sur expo.dev (à vérifier lors de la liaison avec EAS).
+### Supprimé
+- Les icônes et images par défaut du modèle Expo, devenues inutiles.
+
 ## 2026-12-08 (tâche 11)
 ### Ajouté
 - Le composant **FondNuit** (`src/components/FondNuit.tsx`) : fond bleu nuit uni, tiré de la palette du thème (pas de dégradé, donc aucune nouvelle dépendance), partagé par les écrans.

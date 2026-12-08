@@ -288,6 +288,8 @@ Choix techniques retenus pour l'étape (déjà validés avec Manu) : APK compil�
 
 **Agents** : relecteur, gardien-charte. **Interface / Gwen** : oui (icône, écran de lancement).
 
+**Statut** : réalisée le 2026-12-08, en attente de validation par Manu. `app.json` remplacé par `app.config.ts` (nom « SpinUp », `com.manu.spinup`, version 0.1.0, versionCode 1, portrait, thème sombre, slug `spinup` à confirmer à `eas init`). Le bleu nuit est lu dans `src/theme/colors.ts` (Expo ne sait pas importer un fichier TS depuis sa config sans la dépendance `tsx`). Icônes : visage de Gwen dans un médaillon cerclé de cyan, fabriquées par `scripts/generer-icones-appli.py`. Images par défaut d'Expo supprimées. 97 tests OK. Relecteur : accepté (identifiant confirmé) ; gardien-charte : conforme (remarques mineures : sprite un peu doux en 1024 px, queue de cheval coupée par le cercle sur l'icône classique). À vérifier dans Expo Go : écran de lancement bleu nuit.
+
 ---
 
 ### Tâche 13 — [MANU] Créer le compte Expo et installer EAS

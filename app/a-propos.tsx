@@ -22,8 +22,8 @@ export type LectureBase =
   | { statut: 'erreur' };
 
 /**
- * Lit le nom et la version de l'appli dans sa configuration (app.json).
- * Pourquoi app.json plutôt qu'une valeur écrite ici ? La version y est déjà déclarée pour
+ * Lit le nom et la version de l'appli dans sa configuration (app.config.ts).
+ * Pourquoi la configuration plutôt qu'une valeur écrite ici ? La version y est déjà déclarée pour
  * l'APK (tâche 12) : la lire évite d'avoir deux numéros qui finiraient par diverger.
  * Reçoit : rien.
  * Renvoie : `{ nom, version }` ; « inconnue » si la configuration n'est pas lisible
